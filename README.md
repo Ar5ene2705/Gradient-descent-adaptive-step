@@ -1,19 +1,10 @@
-# gradient-descent-project
-progetto intermedio laboratorio C++
+# gradient-descent-adaptive-step
+Fork of gradient-descent-project, the intermediate project for the Software Engineering course.
 
+## Explanation
+This fork uses an adaptive step instead of a constant one, reducing expected output time by quite some time (multiple orders of magnitude in some functions).  
+The adaptive step checks if the step becomes acceptable by halving it until it becomes small enough.
+The "small enough" part is calculated using the Armijo Condition, c * step * (||Gradient||)^2, with c = 10^-4.
 
-
-Implementazione classe Point e classe Function genitore delle classi Func_n (con n da 1 a 8):
-Varponi Leonardo
-
-divisione implementazione classi della funzioni singole nel file Func_n.h e Func_n.cpp:
-Mannarino Francesco_: f1, f3, f5, f7;
-Verza Federico______: f2, f4, f6, f8;
-
-
-
-Difficoltà incontrate:
-    -indentazione automatica di alcuni editor rendeva i file molto diversi tra loro
-    - bricked pc of Verza Federico date 16/11
-            (resolved in date 19/11 15:00) robbed a pc from a friend
-            consequences: part of the work was stalled until resolution came
+## Contributions
+This fork was curated entirely by me, while the base project (the one with the constant step) was a shared effort with [Fed55-55](https://github.com/Fed55-55) and [frmanna](https://github.com/frmanna)
