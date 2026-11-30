@@ -46,14 +46,14 @@ Point Function::NextStep(Point currPoint, double dxInCurrPoint, double dyInCurrP
 {
   double step = baseStep;
   double beta = 0.5;
-  double c = 1e-4;
+  double armijoConstant = 1e-4;
   double stepTolerance = 1e-12;
   double new_x = currPoint.GetX() - (step * dxInCurrPoint);
   double new_y = currPoint.GetY() - (step * dyInCurrPoint);
   double fInCurrPoint = f(currPoint);
   double gradientNormSquared = std::pow(GradientNorm(dxInCurrPoint, dyInCurrPoint), 2);
   Point next_p{new_x, new_y};
-  while (f(next_p) > fInCurrPoint - c * step * gradientNormSquared && step > stepTolerance)
+  while (f(next_p) > fInCurrPoint - (armijoConstant * step * gradientNormSquared) && step > stepTolerance)
   {
     step *= beta;
     new_x = currPoint.GetX() - (step * dxInCurrPoint);
