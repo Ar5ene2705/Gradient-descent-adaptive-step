@@ -3,7 +3,7 @@ Fork of gradient-descent-project, the intermediate project for the Software Engi
 
 ## Explanation
 This fork uses an adaptive step instead of a constant one, reducing expected output time by quite some time (multiple orders of magnitude in some functions).  
-The adaptive step checks if the step becomes acceptable by halving it until it becomes small enough.
+The adaptive step checks if the step becomes acceptable by halving it until it becomes small enough.  
 The "small enough" part is calculated using the Armijo Condition, c * step * (||Gradient||)^2, with c = 10^-4.
 
 ## Contributions
