@@ -8,7 +8,7 @@
 class Function
 {
   public:
-    class CritPointNotFound {}; // classe di supporto in caso GradientDescent non trovi un punto critico
+    class CritPointNotFoundException {}; // classe di supporto in caso GradientDescent non trovi un punto critico
     // costruttore
     Function(double minValue = 0); // costruttore della funzione
 
@@ -30,7 +30,7 @@ class Function
     Point pk;
     double minValue;
     double GradientNorm(double dxInPk, double dyInPk);                    // norma del gradiente per calcolo GradientDescent
-    Point NextStep(Point pk, double dxInPk, double dyInPk, double step);   // passo successivo per GradientDescent (ovvero il prossimo punto da controllare)
+    Point NextStep(Point pk, double dxInPk, double dyInPk, double baseStep);   // passo successivo per GradientDescent (ovvero il prossimo punto da controllare)
     double MinValue() {return minValue;}                                                   // getter minValue
     std::ostream &toString();                                                               // toString come da specifiche
 };

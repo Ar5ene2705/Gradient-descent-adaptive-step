@@ -5,9 +5,9 @@ Function::Function(double minValue)     //costruttore
   : minValue{minValue}
 {}
 
-double Function::CurrentError(double f_in_pk)
+double Function::CurrentError(double fInCurrPoint)
             {
-            return f_in_pk - MinValue();
+            return fInCurrPoint - MinValue();
             }
 
 Point Function::GradientDescent(Point p0, int maxIterations, double tolerance, double step)
@@ -34,19 +34,32 @@ Point Function::GradientDescent(Point p0, int maxIterations, double tolerance, d
   }
   pk = p0;
   toString();
-  throw CritPointNotFound();
+  throw CritPointNotFoundException();
 }
 
-double Function::GradientNorm(double dxInPk, double dyInPk)
+double Function::GradientNorm(double dxInCurrPoint, double dyInCurrPoint)
 {
-  return sqrt(std::pow(dxInPk, 2) + std::pow(dyInPk, 2));
+  return sqrt(std::pow(dxInCurrPoint, 2) + std::pow(dyInCurrPoint, 2));
 }
 
-Point Function::NextStep(Point pk, double dxInPk, double dyInPkk, double step)
+Point Function::NextStep(Point currPoint, double dxInCurrPoint, double dyInCurrPoint, double baseStep)
 {
-  double new_x = pk.GetX() - (step * dxInPk);
-  double new_y = pk.GetY() - (step * dyInPkk);
+  double step = baseStep;
+  double beta = 0.5;
+  double c = 1e-4;
+  double stepTolerance = 1e-12;
+  double new_x = currPoint.GetX() - (step * dxInCurrPoint);
+  double new_y = currPoint.GetY() - (step * dyInCurrPoint);
+  double fInCurrPoint = f(currPoint);
+  double gradientNormSquared = std::pow(GradientNorm(dxInCurrPoint, dyInCurrPoint), 2);
   Point next_p{new_x, new_y};
+  while (f(next_p) > fInCurrPoint - c * step * gradientNormSquared && step > stepTolerance)
+  {
+    step *= beta;
+    new_x = currPoint.GetX() - (step * dxInCurrPoint);
+    new_y = currPoint.GetY() - (step * dyInCurrPoint);
+    next_p = Point{new_x, new_y};
+  }
   return next_p;
 }
 
