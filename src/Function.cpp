@@ -1,22 +1,22 @@
 #include <cmath>
 #include "../include/Function.h"
 
-Function::Function(double min_value)     //costruttore
-  : min_value{min_value}
+Function::Function(double minValue)     //costruttore
+  : minValue{minValue}
 {}
 
-double Function::CurrentError(double f_in_pk)
+double Function::CurrentError(double fInCurrPoint)
             {
-            return f_in_pk - MinValue();
+            return fInCurrPoint - MinValue();
             }
 
-Point Function::GradientDescent(Point p0, int max_iterations, double tolerance, double a)
+Point Function::GradientDescent(Point p0, int maxIterations, double tolerance, double step)
 {
   k = 0;
-  while (k < max_iterations)
+  while (k < maxIterations)
   {
     pk = p0;
-    if (GradientNorm(Gradient_x(p0), Gradient_y(p0)) < tolerance)       // si ferma se è nella tolleranza
+    if (GradientNorm(GradientX(p0), GradientY(p0)) < tolerance)       // si ferma se è nella tolleranza
     {
       std::cout << "Trovato un possibile punto critico: ";
       toString();                                                   // e chiama toString
@@ -24,7 +24,7 @@ Point Function::GradientDescent(Point p0, int max_iterations, double tolerance, 
     }
     else
     {
-      p0 = NextStep(p0, Gradient_x(p0), Gradient_y(p0), a);
+      p0 = NextStep(p0, GradientX(p0), GradientY(p0), step);
       if (k % 10 == 0)
       {
         toString(); // toString viene chiamato comunque ogni 10 iterazioni
@@ -34,19 +34,32 @@ Point Function::GradientDescent(Point p0, int max_iterations, double tolerance, 
   }
   pk = p0;
   toString();
-  throw CritPointNotFound();
+  throw CritPointNotFoundException();
 }
 
-double Function::GradientNorm(double gradient_x_in_p, double gradient_y_in_p)
+double Function::GradientNorm(double dxInCurrPoint, double dyInCurrPoint)
 {
-  return sqrt(std::pow(gradient_x_in_p, 2) + std::pow(gradient_y_in_p, 2));
+  return sqrt(std::pow(dxInCurrPoint, 2) + std::pow(dyInCurrPoint, 2));
 }
 
-Point Function::NextStep(Point pk, double gradient_x_in_pk, double gradient_y_in_pk, double a)
+Point Function::NextStep(Point currPoint, double dxInCurrPoint, double dyInCurrPoint, double baseStep)
 {
-  double new_x = pk.GetX() - (a * gradient_x_in_pk);
-  double new_y = pk.GetY() - (a * gradient_y_in_pk);
+  double step = baseStep;
+  double beta = 0.5;
+  double c = 1e-4;
+  double stepTolerance = 1e-12;
+  double new_x = currPoint.GetX() - (step * dxInCurrPoint);
+  double new_y = currPoint.GetY() - (step * dyInCurrPoint);
+  double fInCurrPoint = f(currPoint);
+  double gradientNormSquared = std::pow(GradientNorm(dxInCurrPoint, dyInCurrPoint), 2);
   Point next_p{new_x, new_y};
+  while (f(next_p) > fInCurrPoint - c * step * gradientNormSquared && step > stepTolerance)
+  {
+    step *= beta;
+    new_x = currPoint.GetX() - (step * dxInCurrPoint);
+    new_y = currPoint.GetY() - (step * dyInCurrPoint);
+    next_p = Point{new_x, new_y};
+  }
   return next_p;
 }
 
@@ -58,7 +71,7 @@ std::ostream &Function::toString()
                    << "Errore corrente: "
                    << CurrentError(f(pk)) << '\t'
                    << "Norma del gradiente nel passo corrente: "
-                   << GradientNorm(Gradient_x(pk), Gradient_y(pk)) << '\n';
+                   << GradientNorm(GradientX(pk), GradientY(pk)) << '\n';
 }
 
 double Pi()
